@@ -27,6 +27,19 @@ You can use the following classes in the deadlines and places, you can also use 
 - **optional** `#f5f5f5` (bg), `#777777` (text)
 - **information** `#e8f0fe` (bg), `#1967d2` (text)
 
+#### Tables on small screens
+
+Add the class `stack-small` to a table and `data-label="..."` to each cell: on screens narrower
+than 800px every row becomes a card, with each cell under its label. The header row
+(`tr class="title"`) is hidden there. `_includes/talks.html` uses it.
+
+```
+<table class="stack-small">
+  <tr class="title"><th>Date</th><th>Speaker</th></tr>
+  <tr><td data-label="Date">9 January</td><td data-label="Speaker">A. Name</td></tr>
+</table>
+```
+
 #### Home 
 
 Use `layout: front` for the landing page (`index.md` or `index.html`). 

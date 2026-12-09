@@ -1,4 +1,4 @@
-<table class = "talks"> 
+<table class = "talks stack-small"> 
   <tr class = "title">
     <th>Date</th>
     <th>Location</th>
@@ -11,15 +11,15 @@
         {% capture nowunix %}{{'now' | date: '%s'}}{% endcapture %}
         {% capture posttime %}{{post.date | date: '%s'}}{% endcapture %} 
 	<tr {% if posttime < nowunix %} class = "past" {% endif %}>
-           <th> {% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date: "%A, %-d %B %Y %H:%M  (%Z | UTC%z)" }}</time>  {% endif %}</th>
-           <th> {% if post.link %}  
+           <th data-label="Date"> {% if post.date %}<time datetime="{{ post.date }}">{{ post.date | date: "%A, %-d %B %Y %H:%M  (%Z | UTC%z)" }}</time>  {% endif %}</th>
+           <th data-label="Location"> {% if post.link %}  
                    <a href="{{ post.link }}"> {{ post.location }} </a> 
                 {% else %} {{ post.location }} {% endif %} </th>
-           <th>
+           <th data-label="Title">
 		<a href="{{ post.url | relative_url }}">{{ post.title }}</a>
   </th>
-           <th> {{ post.speaker }} </th>
-           <th> {{ post.affiliation }} </th>
+           <th data-label="Speaker"> {{ post.speaker }} </th>
+           <th data-label="Affiliation"> {{ post.affiliation }} </th>
 	</tr>
 	{% endfor %}
 </table>
